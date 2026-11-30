@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>แอดมิน | JOYPOP Giveaway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>แอดมินกิจกรรม</a>
+  <nav><span class="admin-email" id="adminEmail"></span><button class="btn btn-ghost btn-sm" id="logoutBtn" hidden>ออกจากระบบ</button></nav>
+</header>
+
+<main>
+  <!-- login -->
+  <section id="loginView" class="section" hidden>
+    <form class="panel login-box" id="loginForm">
+      <h2>เข้าสู่ระบบแอดมิน</h2>
+      <p class="hint demo-only" hidden>โหมดตัวอย่าง: ใส่อะไรก็ได้แล้วกดเข้าสู่ระบบ</p>
+      <label class="field"><span>อีเมลแอดมิน</span><input name="email" type="email" autocomplete="username"></label>
+      <label class="field"><span>รหัสผ่าน (เว้นว่างได้ ระบบจะส่งลิงก์เข้าสู่ระบบไปที่อีเมลแทน)</span><input name="password" type="password" autocomplete="current-password"></label>
+      <button class="btn btn-primary btn-block" type="submit">เข้าสู่ระบบ</button>
+      <p class="hint" id="linkSent" hidden>ส่งลิงก์ไปที่อีเมลแล้ว เปิดอีเมลบนเครื่องนี้แล้วกดลิงก์เพื่อเข้าหน้าแอดมิน</p>
+    </form>
+  </section>
+
+  <section id="appView" hidden>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="tabs admin-tabs" role="tablist">
+      <button class="tab active" data-tab="verify">ตรวจตัวตน <span class="badge" id="pendingBadge"></span></button>
+      <button class="tab" data-tab="players">ผู้เข้าร่วม</button>
+      <button class="tab" data-tab="cards">การ์ด</button>
+      <button class="tab" data-tab="draw">จับรางวัล</button>
+      <button class="tab" data-tab="winners">ผู้ชนะ</button>
+    </div>
+
+    <!-- ตรวจตัวตน -->
+    <div class="tabpane" data-pane="verify">
+      <p class="pane-hint">ดูว่าไอดีในรูปแคปตรงกับไอดีที่กรอก กดติดตามช่องแล้วจริง และรูปที่สองเป็นหน้าดูไลฟ์ของช่อง</p>
+      <div id="verifyList" class="verify-list"></div>
+    </div>
+
+    <!-- ผู้เข้าร่วม -->
+    <div class="tabpane" data-pane="players" hidden>
+      <div class="toolbar">
+        <input id="playerSearch" placeholder="ค้นหาไอดี / ชื่อ">
+        <select id="playerFilter"><option value="">ทุกสถานะ</option><option value="approved">ผ่านแล้ว</option><option value="pending">รอตรวจ</option><option value="rejected">ไม่ผ่าน</option></select>
+        <button class="btn btn-ghost btn-sm" id="exportBtn">ดาวน์โหลด CSV</button>
+      </div>
+      <div class="table-wrap"><table class="tbl" id="playerTable"></table></div>
+    </div>
+
+    <!-- การ์ด -->
+    <div class="tabpane" data-pane="cards" hidden>
+      <div class="toolbar">
+        <input id="cardSearch" placeholder="ค้นหาไอดี / ชื่อการ์ด">
+        <select id="cardFilter"><option value="">ทั้งหมด</option><option value="visible">แสดงอยู่</option><option value="hidden">ซ่อนอยู่</option></select>
+      </div>
+      <div class="admin-cards" id="cardGrid"></div>
+    </div>
+
+    <!-- จับรางวัล -->
+    <div class="tabpane" data-pane="draw" hidden>
+      <div class="panel draw-setup">
+        <label class="field"><span>ของรางวัลรอบนี้</span><input id="drawPrize"></label>
+        <div class="field"><span>วิธีนับสิทธิ์</span>
+          <div class="radio-row">
+            <label><input type="radio" name="drawMode" value="cards" checked> การ์ด 1 ใบ = 1 สิทธิ์<span class="free-note"> + ฟรีคนละ 1</span></label>
+            <label><input type="radio" name="drawMode" value="person"> 1 คน = 1 สิทธิ์ (เท่ากันหมด)</label>
+          </div></div>
+        <label class="consent"><input type="checkbox" id="excludeWinners" checked><span>ไม่นับคนที่เคยได้รางวัลแล้ว</span></label>
+        <div class="pool-info" id="poolInfo"></div>
+        <button class="btn btn-primary btn-lg btn-block" id="startDraw">เริ่มสุ่มผู้โชคดี (เต็มจอ)</button>
+        <p class="hint">เปิดหน้านี้แล้วจับภาพหน้าต่างเข้า OBS ได้เลย การสุ่มใช้ตัวสุ่มแบบเข้ารหัสของเบราว์เซอร์</p>
+      </div>
+    </div>
+
+    <!-- ผู้ชนะ -->
+    <div class="tabpane" data-pane="winners" hidden>
+      <div class="winners" id="winnerAdminList"></div>
+      <div class="feed-empty" id="winnerAdminEmpty">ยังไม่มีผู้ชนะ</div>
+    </div>
+
+    <div class="demo-only danger-zone" hidden>
+      <button class="btn btn-ghost btn-sm" id="resetDemo">ล้างข้อมูลโหมดตัวอย่าง</button>
+    </div>
+  </section>
+</main>
+
+<!-- เวทีจับรางวัล -->
+<div class="stage" id="stage" hidden>
+  <canvas id="confetti"></canvas>
+  <div class="stage-inner">
+    <div class="stage-prize" id="stagePrize"></div>
+    <div class="slot"><div class="slot-card" id="slotCard"><img id="slotImg" alt=""></div></div>
+    <div class="stage-name" id="stageName">กำลังสุ่ม...</div>
+    <div class="stage-id" id="stageId"></div>
+    <div class="stage-actions" id="stageActions" hidden>
+      <button class="btn btn-primary btn-lg" id="saveWinner">ยืนยันผู้ชนะ</button>
+      <button class="btn btn-ghost btn-lg" id="redraw">สุ่มใหม่</button>
+      <button class="btn btn-ghost btn-lg" id="closeStage">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

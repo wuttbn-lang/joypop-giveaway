@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>อวดการ์ด JOYPOP ลุ้นการ์ดโปเกมอนจริง</title>
+<meta name="description" content="อัปโหลดการ์ดที่สุ่มได้จาก JOYPOP อวดในฟีด และลุ้นรับการ์ดโปเกมอนของจริงในไลฟ์">
+<meta name="theme-color" content="#0c0a1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-dot"></span><span id="brandName">JOYPOP Giveaway</span></a>
+  <nav>
+    <a href="#how">กติกา</a>
+    <a href="#feed">ฟีดการ์ด</a>
+    <a href="#winners">ผู้ชนะ</a>
+    <a href="#join" class="nav-cta">ร่วมสนุก</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow" id="heroStreamer">กิจกรรมไลฟ์</span>
+      <h1 id="heroTitle">อวดการ์ด JOYPOP<br><em>ลุ้นการ์ดโปเกมอนจริง</em></h1>
+      <p class="lead">สุ่มการ์ดใน JOYPOP ได้ใบไหน แคปมาอัปโหลดอวดในฟีด การ์ด 1 ใบนับเป็น 1 สิทธิ์ แล้วมาลุ้นรางวัลสดในไลฟ์</p>
+      <div class="prize-pill"><span class="pp-label">รางวัล</span><span id="prizeText">การ์ดโปเกมอนของจริง</span></div>
+      <div class="countdown" id="countdown" hidden>
+        <div class="cd-label">จับรางวัลในไลฟ์อีก</div>
+        <div class="cd-row">
+          <div><b id="cdD">0</b><span>วัน</span></div>
+          <div><b id="cdH">00</b><span>ชม.</span></div>
+          <div><b id="cdM">00</b><span>นาที</span></div>
+          <div><b id="cdS">00</b><span>วินาที</span></div>
+        </div>
+        <div class="cd-date" id="cdDate"></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#join" class="btn btn-primary btn-lg">ร่วมสนุกเลย</a>
+        <a href="#" class="btn btn-ghost btn-lg" id="liveBtn" target="_blank" rel="noopener" hidden>ไปดูไลฟ์</a>
+      </div>
+      <div class="stats">
+        <div><b id="stPlayers">–</b><span>คนร่วมสนุก</span></div>
+        <div><b id="stCards">–</b><span>การ์ดในฟีด</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="fan">
+        <div class="fan-card c1"></div>
+        <div class="fan-card c2"></div>
+        <div class="fan-card c3 tcard holo" id="prizeCard"><div class="prize-q">?</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW ===== -->
+  <section id="how" class="section">
+    <h2 class="sec-title">ร่วมสนุกง่ายๆ 4 ขั้น</h2>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>กดติดตาม</h3><p>ติดตามไอดี JOYPOP <b class="jp-id"></b> แล้วแคปหน้าจอไว้</p></li>
+      <li><span class="step-n">2</span><h3>แคปหน้าดูไลฟ์</h3><p>เข้าดูไลฟ์สดของช่อง แล้วแคปหน้าจอตอนกำลังดู</p></li>
+      <li><span class="step-n">3</span><h3>ยืนยันตัวตน</h3><p>กรอกไอดี JOYPOP แนบรูปแคปทั้ง 2 รูป รับรหัส PIN 6 หลัก</p></li>
+      <li><span class="step-n">4</span><h3>อัปการ์ด ลุ้นรางวัล</h3><p>อัปโหลดการ์ดที่สุ่มได้ <b>1 ใบ = 1 สิทธิ์</b><span class="free-note"> (ยืนยันตัวตนผ่านได้ฟรี 1 สิทธิ์)</span></p></li>
+    </ol>
+  </section>
+
+  <!-- ===== JOIN ===== -->
+  <section id="join" class="section">
+    <div class="panel join-panel">
+      <!-- ยังไม่เข้าสู่ระบบ -->
+      <div id="guestView">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="register" role="tab">ลงทะเบียนใหม่</button>
+          <button class="tab" data-tab="login" role="tab">เข้าสู่ระบบด้วย PIN</button>
+        </div>
+
+        <form id="registerForm" class="tabpane" data-pane="register" novalidate>
+          <div class="grid2">
+            <label class="field"><span>ไอดี JOYPOP ของคุณ</span>
+              <input name="joypopId" maxlength="40" autocomplete="username" placeholder="เช่น mint_pulls" required></label>
+            <label class="field"><span>ชื่อเล่นที่จะโชว์ในฟีด</span>
+              <input name="name" maxlength="40" placeholder="เช่น มิ้นท์" required></label>
+          </div>
+          <div class="grid2">
+            <div class="field"><span>แคปหน้าที่กดติดตาม <b class="jp-id"></b> แล้ว</span>
+              <label class="drop" data-drop="follow"><input type="file" accept="image/*" name="follow" hidden>
+                <div class="drop-empty"><i class="ico-up"></i>แตะเพื่อเลือกรูป</div><img alt="" hidden></label></div>
+            <div class="field"><span>แคปหน้าตอนดูไลฟ์สด</span>
+              <label class="drop" data-drop="live"><input type="file" accept="image/*" name="live" hidden>
+                <div class="drop-empty"><i class="ico-up"></i>แตะเพื่อเลือกรูป</div><img alt="" hidden></label></div>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" required>
+            <span>ยินยอมให้แอดมินดูรูปแคปเพื่อยืนยันตัวตน รูปแคปไม่แสดงบนเว็บ และจะลบหลังจบกิจกรรม</span></label>
+          <button class="btn btn-primary btn-block" type="submit">ส่งยืนยันตัวตน</button>
+        </form>
+
+        <form id="loginForm" class="tabpane" data-pane="login" hidden novalidate>
+          <div class="grid2">
+            <label class="field"><span>ไอดี JOYPOP</span><input name="joypopId" maxlength="40" autocomplete="username" required></label>
+            <label class="field"><span>PIN 6 หลัก</span><input name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" required></label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">เข้าสู่ระบบ</button>
+          <p class="hint">ลืม PIN? ทักแอดมินในไลฟ์ให้รีเซ็ตให้</p>
+        </form>
+      </div>
+
+      <!-- เข้าสู่ระบบแล้ว -->
+      <div id="memberView" hidden>
+        <div class="me-head">
+          <div class="avatar" id="meAvatar">?</div>
+          <div class="me-info"><b id="meName"></b><span id="meId"></span></div>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">ออก</button>
+        </div>
+        <div class="status-box" id="statusBox"></div>
+        <div class="ticket-bar" id="ticketBar"></div>
+
+        <form id="cardForm" novalidate>
+          <h3 class="form-title">อัปโหลดการ์ดที่สุ่มได้</h3>
+          <div class="card-form-grid">
+            <label class="drop drop-card" data-drop="card"><input type="file" accept="image/*" name="card" hidden>
+              <div class="drop-empty"><i class="ico-up"></i>แตะเพื่อเลือกรูปการ์ด</div><img alt="" hidden></label>
+            <div class="card-form-fields">
+              <label class="field"><span>ชื่อการ์ด</span><input name="cardName" maxlength="60" placeholder="เช่น Charizard ex"></label>
+              <div class="field"><span>ระดับความหายาก</span><div class="rarity-pick" id="rarityPick"></div></div>
+              <label class="field"><span>แคปชัน (ไม่บังคับ)</span><input name="caption" maxlength="140" placeholder="อวดหน่อย สุ่มรอบที่เท่าไหร่ได้"></label>
+              <button class="btn btn-primary btn-block" type="submit">อัปโหลดการ์ด</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="myCardsWrap" hidden>
+          <h3 class="form-title">การ์ดของฉัน</h3>
+          <div class="mini-grid" id="myCards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEED ===== -->
+  <section id="feed" class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">ฟีดการ์ด</h2>
+      <div class="chips" id="feedFilter"></div>
+    </div>
+    <div class="feed-grid" id="feedGrid"></div>
+    <div class="feed-empty" id="feedEmpty" hidden>ยังไม่มีการ์ดในฟีด มาเป็นคนแรกกัน</div>
+    <div class="center"><button class="btn btn-ghost" id="moreBtn" hidden>โหลดเพิ่ม</button></div>
+  </section>
+
+  <!-- ===== WINNERS ===== -->
+  <section id="winners" class="section">
+    <h2 class="sec-title">ผู้โชคดี</h2>
+    <div class="winners" id="winnersList"></div>
+    <div class="feed-empty" id="winnersEmpty">ยังไม่ประกาศผล ติดตามในไลฟ์</div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><b>ข้อมูลส่วนตัว:</b> เว็บเก็บไอดี JOYPOP ชื่อเล่น และรูปแคปยืนยันตัวตน เพื่อใช้ตรวจสิทธิ์และติดต่อผู้ชนะเท่านั้น รูปแคปเห็นได้เฉพาะแอดมิน และจะลบหลังจบกิจกรรม</p>
+  <p>กิจกรรมนี้จัดโดย <span class="streamer-name"></span> ไม่ได้เกี่ยวข้องหรือได้รับการสนับสนุนจาก JOYPOP หรือ The Pokémon Company</p>
+</footer>
+
+<!-- PIN modal -->
+<div class="modal" id="pinModal" hidden>
+  <div class="modal-box">
+    <h3>ลงทะเบียนสำเร็จ</h3>
+    <p>นี่คือ PIN ของคุณ ใช้เข้าสู่ระบบครั้งหน้า <b>แคปหน้าจอเก็บไว้</b></p>
+    <div class="pin-show" id="pinShow">000000</div>
+    <p class="hint">แอดมินจะตรวจรูปแคป ระหว่างนี้อัปโหลดการ์ดได้เลย การ์ดจะขึ้นฟีดเมื่อผ่านการตรวจ</p>
+    <button class="btn btn-primary btn-block" id="pinOk">จดแล้ว ไปอัปโหลดการ์ด</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
